@@ -26,24 +26,10 @@
         width: min(100%, 440px);
       }
 
-      .eyebrow {
-        color: #f4d58a;
-        font: 12px Arial, sans-serif;
-        letter-spacing: 4px;
-        text-transform: uppercase;
-      }
-
       h1 {
         margin: 10px 0;
         color: #ffe8ad;
         font-size: clamp(30px, 8vw, 44px);
-      }
-
-      .sub {
-        max-width: 330px;
-        margin: 0 auto 24px;
-        color: #f8ead6;
-        font: 15px/1.6 Arial, sans-serif;
       }
 
       .envelope {
@@ -112,9 +98,14 @@
       }
 
       .tap {
+        display: none;
         color: #ffe8ad;
         font: bold 14px Arial, sans-serif;
         letter-spacing: 1.5px;
+      }
+
+      .envelope.open + .tap {
+        display: block;
       }
 
       .panel {
@@ -187,12 +178,7 @@
   </head>
   <body>
     <main class="wrap">
-      <div class="eyebrow">A little Christmas surprise</div>
       <h1>Merry Christmas!</h1>
-      <p class="sub">
-          Thank you for your trust and support throughout the year. Here's a little angpao of
-          appreciation.
-        </p>
 
       <div
         class="envelope"
@@ -204,9 +190,9 @@
         <div class="back"></div>
         <div class="front"></div>
         <div class="flap"></div>
-        <div class="seal">&#x2726;</div>
+        <div class="seal" aria-hidden="true">&#x2726;</div>
       </div>
-      <div class="tap" id="hint">TAP THE ANGPAO TO REVEAL YOUR GCASH QR</div>
+      <div class="tap" id="hint"></div>
 
       <section class="panel" id="panel">
         <h2>&#x1F384; MERRY CHRISTMAS! &#x2764;&#xFE0F;</h2>
