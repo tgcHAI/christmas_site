@@ -238,10 +238,30 @@
       </section>
     </main>
 
+    <audio
+      id="backgroundMusic"
+      src="christmas_angpao_site/music/music.mp3"
+      loop
+      preload="auto"
+      aria-label="Background Christmas music"
+    ></audio>
+
     <script>
       const env = document.getElementById('env');
       const panel = document.getElementById('panel');
       const hint = document.getElementById('hint');
+      const backgroundMusic = document.getElementById('backgroundMusic');
+
+      function startMusic() {
+        backgroundMusic.play().then(() => {
+          document.removeEventListener('pointerdown', startMusic);
+          document.removeEventListener('keydown', startMusic);
+        }).catch((error) => {
+          if (error.name !== 'NotAllowedError') {
+            console.error('Background music could not be played.', error);
+          }
+        });
+      }
 
       function openGift() {
         env.classList.add('open');
@@ -249,6 +269,10 @@
         hint.textContent = 'SCAN THE QR CODE TO SEND YOUR CHRISTMAS CHEER';
         panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+
+      document.addEventListener('pointerdown', startMusic);
+      document.addEventListener('keydown', startMusic);
+      startMusic();
 
       env.addEventListener('click', openGift);
       env.addEventListener('keydown', (event) => {
